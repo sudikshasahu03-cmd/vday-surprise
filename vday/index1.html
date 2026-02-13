@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Baby 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+<style>
+body, html{
+  margin:0; padding:0;
+  font-family:'Poppins', sans-serif;
+  overflow:hidden;
+  background: linear-gradient(135deg, #ffe6f2, #ffd1e6);
+  height:100%;
+  text-align:center;
+}
+
+/* Loader */
+#loader{
+  position:fixed; top:0; left:0;
+  width:100%; height:100%;
+  background:#ffd6eb;
+  display:flex; justify-content:center; align-items:center;
+  font-size:30px; z-index:9999;
+}
+
+/* Slides */
+.slide{
+  position:absolute; top:0; left:0;
+  width:100%; height:100%;
+  display:none;
+  flex-direction:column;
+  justify-content:center; align-items:center;
+  padding:20px;
+  background: linear-gradient(135deg, #ffe6f2, #ffd1e6);
+  transition: opacity 0.5s;
+}
+.slide.active{ display:flex; pointer-events:auto; }
+
+h1{ font-size:3rem; margin-bottom:20px; }
+p{ font-size:1.2rem; max-width:800px; line-height:1.5; }
+
+button{
+  background: #ffb3d9; border:none;
+  padding:14px 24px; border-radius:30px;
+  cursor:pointer; margin:10px; font-size:16px;
+  transition:.3s;
+}
+button:hover{ transform:scale(1.1); }
+
+/* Polaroids */
+.polaroid{
+  width:220px; background:white; padding:10px;
+  border-radius:12px; position:absolute; cursor:grab;
+  box-shadow:0 10px 20px rgba(0,0,0,.1);
+}
+
+/* Inputs */
+input[type=password]{
+  padding:10px; border-radius:12px;
+  border:1px solid #ffb3d9; font-size:16px;
+}
+
+/* Mini-game */
+#gameArea{
+  width:100%; height:300px; position:relative;
+  overflow:hidden; background:rgba(255,192,203,0.2);
+  border-radius:20px; margin-top:20px;
+}
+.miniHeart{
+  font-size:30px; cursor:pointer; user-select:none;
+}
+
+/* Letter */
+#typedLetter{ max-width:800px; text-align:left; line-height:1.5; }
+
+/* Sparkles */
+#sparkleContainer{
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  pointer-events:none; overflow:hidden;
+}
+@keyframes sparkle{
+  0%{opacity:0; transform:scale(0.5);}
+  50%{opacity:1;}
+  100%{opacity:0; transform:translateY(-800px) scale(1);}
+}
+.sparkle{
+  position:absolute; width:10px; height:10px;
+  border-radius:50%; background:white; opacity:0;
+  animation:sparkle 3s linear infinite;
+}
+</style>
+</head>
+<body>
+
+<div id="loader"><h1>loading something for you… 💗</h1></div>
+<div id="sparkleContainer"></div>
+
+<!-- Slides -->
+<section id="slide1" class="slide active">
+  <h1>Enter Password 💌</h1>
+  <input type="password" id="pass" placeholder="type here"><br><br>
+  <button onclick="checkPassword()">Enter</button>
+</section>
+
+<section id="slide2" class="slide">
+  <h1>Hi Baby! 💖</h1>
+  <p>Welcome to your valentines day surprise 😘</p>
+  <button onclick="showSlide('slide3')">Enter</button>
+</section>
+
+<section id="slide3" class="slide">
+  <h1>Choose Your Adventure</h1>
+  <button onclick="showSlide('memories')">Memories</button>
+  <button onclick="showSlide('songs')">Songs</button>
+  <button onclick="showSlide('voice')">Voice Note</button>
+  <button onclick="showSlide('letter')">Letter</button>
+  <button onclick="showSlide('openwhen')">Open When</button>
+  <button onclick="showSlide('miniGame')">Catch the Hearts 💘</button>
+  <button onclick="showSlide('final')">Secret Surprise</button>
+</section>
+
+<section id="memories" class="slide">
+  <h1>Drag Our Memories 💕</h1>
+  <img src="images/pic1.jpg" class="polaroid" style="top:150px; left:20%;">
+  <img src="images/pic2.jpg" class="polaroid" style="top:250px; left:60%;">
+  <img src="images/pic3.jpg" class="polaroid" style="top:350px; left:40%;">
+  <img src="images/pic4.jpg" class="polaroid" style="top:200px; left:70%;">
+  <img src="images/pic5.jpg" class="polaroid" style="top:100px; left:50%;">
+  <img src="images/pic6.jpg" class="polaroid" style="top:300px; left:30%;">
+  <button onclick="showSlide('slide3')">Back</button>
+</section>
+
+<section id="songs" class="slide">
+  <h1>Our Songs 🎵</h1>
+  <iframe id="song1" src="https://open.spotify.com/embed/track/5nMv7iOp4NxJaWx0t8361M" width="100%" height="352" frameborder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+  <iframe id="song2" src="https://open.spotify.com/embed/track/0sYaepGtF2dw1EFO8oRaG3" width="100%" height="352" frameborder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+  <button onclick="showSlide('slide3')">Back</button>
+</section>
+
+<section id="voice" class="slide">
+  <h1>Voice Note 🎤</h1>
+  <p>If you hear this, I miss you 💌</p>
+  <audio id="voiceNote" controls>
+    <source src="voice.mp3" type="audio/mpeg">
+  </audio>
+  <button onclick="confetti()">💗 Shower Me With Love 💗</button>
+  <button onclick="showSlide('slide3')">Back</button>
+</section>
+
+<section id="miniGame" class="slide">
+  <h1>Catch My Hearts 💘</h1>
+  <p>Score: <span id="score">0</span></p>
+  <div id="gameArea"></div>
+  <button onclick="showSlide('slide3')">Back</button>
+</section>
+
+<section id="letter" class="slide">
+  <h1>My Letter to You ✨</h1>
+  <p id="typedLetter"></p>
+  <button onclick="showSlide('slide3')">Back</button>
+</section>
+
+<section id="openwhen" class="slide">
+  <h1>open when…</h1>
+  <button onclick="alert('Hii babyy I know you’re thinking of me right now. Just remember, I’m only a thought away, smiling at the same sky as you. Missing you too, more than words can say.')">you miss me</button>
+  <button onclick="alert('an’t sleep? Imagine us laughing together, no worries, just calm and cozy.Close your eyes… picture my hand in yours. Feel a little calmer? That’s me sending you sleepy hugs.')">you cant sleep</button>
+  <button onclick="alert('Hii my strong boyy, Remember how strong and capable you are. Whatever feels hard right now, you’ve already beaten tougher. Keep going—you’ve got this, and I believe in you always!')">you need motivation</button>
+  <button onclick="showSlide('slide3')">back</button>
+</section>
+
+<section id="final" class="slide">
+  <h1>Ok so...</h1>
+  <p>I love you so much but you're still not getting espresso 😇</p>
+  <p>Happy Valentine’s Day My Babyy MWAAHH 💖</p>
+  <button onclick="showSlide('slide3')">Back</button>
+</section>
+
+<audio id="bgm" loop>
+  <source src="songg.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let i=0, score=0, heartInterval, heartsOnScreen=[];
+let letterText = `My baby boy 💖,
+
+Happy Valentine’s Day, my love! 💕
+I honestly don’t even know how to put into words how much you mean to me. 
+You came into my life so randomly, and now I literally can't imagine a single day without you. 
+You make the normal days feel special and the bad days bearable. Somehow you always know how to make me smile even when I’m emo for no reason. 
+You’re my favorite person to talk to, my safe place, my comfort, my chaos, my everything. 
+I love the way we can be dumb together, serious together, silent together – all of it. 
+You make my heart feel so full and so soft at the same time, and I’m so, so grateful for you. 
+Thank you for loving me the way you do, for being patient with me, for listening to my random rants, and for always choosing me. 
+I hope you know I’m always here for you too, through every mood, every phase, every late night convo, and every dream you chase. 
+I love you more than I can even explain, and I hope today reminds you how special you are to me. 
+Forever your biggest fan and your girl mwuah <3`;
+
+
+// Loader
+window.addEventListener("load", ()=>{
+  setTimeout(()=>{ 
+    document.getElementById("loader").style.display="none";
+    document.body.style.overflow="auto";
+  },1500);
+});
+
+// Show slide
+function showSlide(id){
+  document.querySelectorAll('.slide').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  const bgm = document.getElementById("bgm");
+  if(id==="songs"||id==="voice"){ bgm.pause(); }
+  else{ bgm.play().catch(()=>{}); bgm.volume=0.4; }
+
+  if(id==="letter"){ 
+    i=0; document.getElementById("typedLetter").innerHTML="";
+    typeLetter();
+  }
+  if(id==="miniGame"){ startMiniGame(); }
+  else{ stopMiniGame(); }
+}
+
+// Password
+function checkPassword(){
+  const input = document.getElementById("pass").value.trim().toLowerCase();
+  if(input==="i love you"){ showSlide('slide2'); document.getElementById("bgm").play().catch(()=>{}); }
+  else alert("wrong password 😭");
+}
+document.getElementById("pass").addEventListener("keydown", e=>{ if(e.key==="Enter") checkPassword(); });
+
+// Drag polaroids
+document.addEventListener("mousedown", e=>{
+  if(e.target.classList.contains("polaroid")){
+    let el=e.target, shiftX=e.clientX-el.getBoundingClientRect().left, shiftY=e.clientY-el.getBoundingClientRect().top;
+    function move(e){ el.style.left=e.pageX-shiftX+'px'; el.style.top=e.pageY-shiftY+'px'; }
+    document.addEventListener('mousemove',move);
+    document.addEventListener('mouseup',()=>document.removeEventListener('mousemove',move),{once:true});
+  }
+});
+
+// Letter typing
+function typeLetter(){ if(i<letterText.length){ document.getElementById("typedLetter").innerHTML+=letterText.charAt(i); i++; setTimeout(typeLetter,25); } }
+
+// Confetti
+function confetti(){
+  for(let j=0;j<50;j++){
+    const c=document.createElement("div"); c.innerHTML="💖"; 
+    c.style.position="absolute"; c.style.left=Math.random()*100+"vw";
+    c.style.top="-20px"; c.style.fontSize=Math.random()*20+10+"px"; document.body.appendChild(c);
+    let fall=setInterval(()=>{ c.style.top=(c.offsetTop+4)+"px"; if(c.offsetTop>window.innerHeight){ clearInterval(fall); c.remove(); } },20);
+  }
+}
+
+// Mini-game
+function startMiniGame(){
+  const gameArea = document.getElementById("gameArea");
+  score=0; document.getElementById("score").innerText=score;
+  gameArea.innerHTML=""; heartsOnScreen=[];
+  function spawnHeart(){
+    if(heartsOnScreen.length>=15) return;
+    const heart=document.createElement("div");
+    heart.className="miniHeart"; heart.innerHTML="💖"; heart.style.position="absolute";
+    heart.style.top="-30px"; heart.style.left=Math.random()*(gameArea.clientWidth-30)+"px";
+    gameArea.appendChild(heart); heartsOnScreen.push(heart);
+    heart.onclick=function(){ score++; document.getElementById("score").innerText=score; heart.remove(); heartsOnScreen=heartsOnScreen.filter(h=>h!==heart); }
+    function fall(){ let t=parseFloat(heart.style.top); if(t<gameArea.clientHeight){ heart.style.top=t+(2+Math.random()*2)+"px"; requestAnimationFrame(fall); } else{ heart.remove(); heartsOnScreen=heartsOnScreen.filter(h=>h!==heart); } }
+    requestAnimationFrame(fall);
+  }
+  heartInterval=setInterval(spawnHeart,700);
+}
+function stopMiniGame(){ clearInterval(heartInterval); heartsOnScreen.forEach(h=>h.remove()); heartsOnScreen=[]; }
+
+// Sparkles
+setInterval(()=>{
+  if(document.querySelectorAll('.sparkle').length>=30) return;
+  const s=document.createElement("div"); s.className="sparkle"; 
+  s.style.left=Math.random()*100+"vw"; s.style.bottom="-20px";
+  s.style.width=(Math.random()*5+5)+"px"; s.style.height=s.style.width;
+  document.getElementById("sparkleContainer").appendChild(s);
+  setTimeout(()=>s.remove(),3000);
+},500);
+
+</script>
+</body>
+</html>
+
+
+
